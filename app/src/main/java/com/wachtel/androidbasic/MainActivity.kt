@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.wachtel.androidbasic.ui.theme.AndroidBasicTheme
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,13 +34,35 @@ class MainActivity : ComponentActivity() {
         setContent {
             AndroidBasicTheme {
                 Scaffold { innerPadding ->
-                       CourseStartScreen(innerPadding)
+                       //CourseStartScreen(innerPadding)
+                    RowScreen(innerPadding)
                 }
             }
         }
     }
 }
 
+
+@Composable
+fun RowScreen(innerPadding: PaddingValues, modifier: Modifier = Modifier) {
+    Row (modifier = modifier
+        .padding(innerPadding)
+        .fillMaxSize(),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+
+        Button(onClick = {}) {
+            Text("Lektionen")
+        }
+        Spacer(modifier = Modifier.width(16.dp))
+        Button(onClick = {}) {
+            Text("Tests")
+        }
+        Spacer(modifier = Modifier.width(16.dp))
+        Button(onClick = {}) {
+            Text("Praxis")
+        }
+    }
+}
 
 @Composable
 fun CourseStartScreen(innerPadding: PaddingValues, modifier: Modifier = Modifier){
@@ -79,5 +108,14 @@ fun StartButton(text: String) {
 fun CourseStartScreenPreview(){
     AndroidBasicTheme {
         CourseStartScreen(PaddingValues())
+    }
+}
+
+
+@Preview(showBackground=true)
+@Composable
+fun RowScreenPreview() {
+    AndroidBasicTheme() {
+        RowScreen(PaddingValues())
     }
 }
