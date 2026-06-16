@@ -23,6 +23,7 @@ import com.wachtel.androidbasic.ui.theme.AndroidBasicTheme
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 
 
@@ -35,13 +36,34 @@ class MainActivity : ComponentActivity() {
             AndroidBasicTheme {
                 Scaffold { innerPadding ->
                        //CourseStartScreen(innerPadding)
-                    RowScreen(innerPadding)
+                    //RowScreen(innerPadding)
+                    ModScreen(innerPadding)
                 }
             }
         }
     }
 }
 
+
+
+@Composable
+fun ModScreen (innerPadding: PaddingValues, modifier: Modifier = Modifier) {
+    Column(modifier= modifier
+        .padding(innerPadding)
+        .fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Top) {
+        Text(text="Android Kotlin Workshop")
+        Text(text="Modifier lernen")
+        Spacer(modifier=Modifier.height(16.dp))
+        Button(onClick = {},
+            modifier = Modifier
+                .padding(horizontal = 40.dp)
+        .fillMaxWidth())
+        {Text("Starten") }
+
+    }
+}
 
 @Composable
 fun RowScreen(innerPadding: PaddingValues, modifier: Modifier = Modifier) {
@@ -103,12 +125,22 @@ fun StartButton(text: String) {
 
 
 
+@Preview(showBackground=true)
+@Composable
+fun ModScreenPreview() {
+    AndroidBasicTheme {
+        ModScreen(PaddingValues())
+    }
+}
+
+
+
 @Preview(showBackground = true)
 @Composable
 fun CourseStartScreenPreview(){
-    AndroidBasicTheme {
+   // AndroidBasicTheme {
         CourseStartScreen(PaddingValues())
-    }
+    //}
 }
 
 
